@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Monthly Countdown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #monthlyCountdown {
+      font-size: 2em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Countdown to the 21st</h2>
+  <div id="monthlyCountdown"></div>
+
+  <script>
+    function getTargetDate() {
+        const now = new Date();
+        let year = now.getFullYear();
+        let month = now.getMonth();
+
+        if (now.getDate() >= 22) {
+            month += 1;
+            if (month > 11) {
+                month = 0;
+                year += 1;
+            }
+        }
+
+        return new Date(year, month, 21, 23, 59, 59);
+    }
+
+    function updateCountdown() {
+        const target = getTargetDate();
+        const now = new Date();
+        const diff = target - now;
+
+        if (diff <= 0) {
+            document.getElementById("monthlyCountdown").innerHTML = "Cycle complete!";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diffCountdown").innerHTML =
+            `Time left: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+        setTimeout(updateCountdown, 1000);
+    }
+
+    updateCountdown();
+  </script>
+</body>
+</html>
